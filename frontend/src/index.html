@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo administrativo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">UNIDAD ADMINISTRATIVA</p>
+        <h1>Catálogo de documentos</h1>
+        <p class="intro">Consulta centralizada de circulares, instructivos, protocolos y plantillas.</p>
+      </div>
+      <div id="health" class="status status-loading"><span class="dot"></span> Comprobando servicio...</div>
+    </header>
+    <section class="panel">
+      <label for="category">Filtrar por categoría</label>
+      <select id="category"><option value="Todos">Todas las categorías</option></select>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><h2>Documentos disponibles</h2><span id="count"></span></div>
+      <div class="table-wrapper"><table><thead><tr><th>Código</th><th>Título</th><th>Categoría</th><th>Versión</th><th>Actualización</th></tr></thead><tbody id="documents"><tr><td colspan="5">Cargando documentos...</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "nombre_catalogo": "Catálogo administrativo",
+  "documentos": [
+    {
+      "id": 1,
+      "codigo": "CIR-001",
+      "titulo": "Circular de horarios institucionales",
+      "categoria": "Circulares",
+      "version": "1.2",
+      "fecha_actualizacion": "2025-01-15"
+    },
+    {
+      "id": 2,
+      "codigo": "INS-004",
+      "titulo": "Instructivo para gestión documental",
+      "categoria": "Instructivos",
+      "version": "2.0",
+      "fecha_actualizacion": "2025-02-03"
+    },
+    {
+      "id": 3,
+      "codigo": "PRO-002",
+      "titulo": "Protocolo de atención de solicitudes",
+      "categoria": "Protocolos",
+      "version": "1.1",
+      "fecha_actualizacion": "2025-02-20"
+    },
+    {
+      "id": 4,
+      "codigo": "PLA-007",
+      "titulo": "Plantilla de informe mensual",
+      "categoria": "Plantillas",
+      "version": "3.0",
+      "fecha_actualizacion": "2025-03-01"
+    }
+  ]
+}

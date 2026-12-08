@@ -1,0 +1,62 @@
+# Archivo Compose para ejecutar localmente el cat�logo administrativo.
+# Todos los servicios se comunican mediante la red privada red-catalogo.
+services:
+  # API Flask que entrega el estado y el cat�logo de documentos.
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    environment:
+      # Variables no sensibles provenientes del archivo .env local.
+      APP_ENV: ${APP_ENV:-local}
+      API_PORT: ${API_PORT:-5000}
+      CATALOG_DEFAULT_CATEGORY: ${CATALOG_DEFAULT_CATEGORY:-Todos}
+      CONFIG_PATH: /app/config/catalogo_config.json
+      SERVICE_NAME: api-catalogo
+    # La configuraci�n del cat�logo se monta en solo lectura.
+    volumes:
+      - ./config:/app/config:ro
+    # No se publica el puerto de la API al equipo host.
+    expose:
+      - "5000"
+    networks:
+      - red-catalogo
+    healthcheck:
+      # Se usa Python, disponible en la imagen, para comprobar el endpoint interno.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+  # Nginx sirve la interfaz y funciona como proxy inverso hacia la API.
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      FRONTEND_PORT: ${FRONTEND_PORT:-8080}
+    ports:
+      # �nico puerto publicado al host: http://localhost:8080.
+      - "${FRONTEND_PORT:-8080}:80"
+    networks:
+      - red-catalogo
+    depends_on:
+      # Nginx arranca despu�s de que la API est� saludable.
+      api:
+        condition: service_healthy
+    healthcheck:
+      # wget viene incluido en nginx:alpine.
+      test: ["CMD", "wget", "--spider", "--quiet", "http://127.0.0.1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+# Red bridge interna personalizada para resolver el nombre api entre contenedores.
+networks:
+  red-catalogo:
+    name: red-catalogo
+    driver: bridge

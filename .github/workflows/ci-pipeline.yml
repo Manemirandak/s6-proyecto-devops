@@ -1,0 +1,44 @@
+name: CI del catálogo DevOps
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validar-construir-probar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar variables locales
+        run: cp .env.example .env
+
+      - name: Validar definición de Docker Compose
+        run: docker compose config
+
+      - name: Construir imagen de la API
+        run: docker compose build api
+
+      - name: Construir imagen del frontend
+        run: docker compose build frontend
+
+      - name: Ejecutar pruebas automatizadas de la API
+        run: docker compose run --rm api pytest -q
+
+      - name: Escaneo informativo de vulnerabilidades de imágenes
+        continue-on-error: true
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: s6-proyecto-devops-api
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+
+      - name: Deploy local simulado
+        run: |
+          echo "Deploy simulado: docker compose up -d"
+          echo "La solución está diseñada para ejecutarse únicamente en Docker Desktop local."
+          echo "No se publican imágenes ni se despliega en servidores externos."
