@@ -1,5 +1,5 @@
 {
-  "nombre_catalogo": "Catálogo administrativo",
+  "nombre_catalogo": "Catalogo administrativo",
   "documentos": [
     {
       "id": 1,
@@ -12,7 +12,7 @@
     {
       "id": 2,
       "codigo": "INS-004",
-      "titulo": "Instructivo para gestión documental",
+      "titulo": "Instructivo para gestion documental",
       "categoria": "Instructivos",
       "version": "2.0",
       "fecha_actualizacion": "2025-02-03"
@@ -20,7 +20,7 @@
     {
       "id": 3,
       "codigo": "PRO-002",
-      "titulo": "Protocolo de atención de solicitudes",
+      "titulo": "Protocolo de atencion de solicitudes",
       "categoria": "Protocolos",
       "version": "1.1",
       "fecha_actualizacion": "2025-02-20"
